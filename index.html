@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cool Login — Demo</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(120deg,#0f172a,#0b1220 40%,#061226);
+      color:#e6eef8;
+    }
+
+    /* animated nebula background */
+    .bg-anim{
+      position:fixed;inset:0;z-index:-2;overflow:hidden;
+      background: radial-gradient(circle at 10% 10%, rgba(99,102,241,0.12), transparent 10%),
+                  radial-gradient(circle at 90% 90%, rgba(16,185,129,0.06), transparent 12%),
+                  linear-gradient(180deg, rgba(6,10,18,0.6), rgba(2,6,12,0.6));
+      animation: move 18s linear infinite;
+    }
+    @keyframes move{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+    /* center card */
+    .card{
+      width:min(720px,94%);
+      display:grid;grid-template-columns:1fr 420px;gap:28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      padding:28px;border-radius:18px;box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(8px);border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .brand{
+      display:flex;flex-direction:column;gap:18px;align-items:flex-start;justify-content:center;padding:18px 12px;
+    }
+    .logo{
+      background:linear-gradient(90deg,#84cc16,#60a5fa);
+      width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#021025;font-size:22px;box-shadow:0 6px 18px rgba(6,95,70,0.12);
+    }
+    .title{font-size:20px;font-weight:700}
+    .subtitle{color:rgba(230,238,248,0.72);max-width:22rem}
+
+    /* form */
+    form{padding:10px 6px;display:flex;flex-direction:column;gap:14px;align-items:stretch;justify-content:center}
+    .input{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);padding:12px 14px;border-radius:12px;color:inherit;font-size:15px
+    }
+    .row{display:flex;gap:10px}
+    .btn{
+      padding:12px 14px;border-radius:12px;border:none;font-weight:700;cursor:pointer;font-size:15px;letter-spacing:0.3px
+    }
+    .btn-primary{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white;box-shadow:0 6px 20px rgba(12,6,45,0.4)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:rgba(230,238,248,0.9)}
+
+    .muted{font-size:13px;color:rgba(230,238,248,0.68)}
+    .links{display:flex;justify-content:space-between;align-items:center}
+
+    .socials{display:flex;gap:8px}
+    .pill{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-size:13px}
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr;}
+      .brand{align-items:center;text-align:center}
+    }
+
+    /* small animated accents */
+    .accent{position:absolute;right:-80px;top:-40px;width:220px;height:220px;border-radius:50%;filter:blur(38px);opacity:0.12;background:conic-gradient(from 90deg, #7c3aed, #06b6d4, #84cc16)}
+  </style>
+</head>
+<body>
+  <div class="bg-anim"></div>
+  <div class="accent"></div>
+
+  <main class="card" role="main">
+    <section class="brand">
+      <div class="logo">CL</div>
+      <div class="title">Cool Login</div>
+      <p class="subtitle">หน้าล็อกอินสไตล์โมเดิร์น — ภาพพื้นหลังเคลื่อนไหวและการแสดงผลแบบ glassmorphism. ปรับแต่งง่าย ใช้เป็นหน้าทดสอบหรือเริ่มต้นโปรเจกต์ได้เลย</p>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <div class="pill">Responsive</div>
+        <div class="pill">No framework</div>
+        <div class="pill">Static</div>
+      </div>
+    </section>
+
+    <section>
+      <form id="loginForm" onsubmit="return false;" aria-label="Login form">
+        <label class="muted">อีเมล</label>
+        <input class="input" id="email" type="email" placeholder="you@example.com" required />
+
+        <label class="muted">รหัสผ่าน</label>
+        <input class="input" id="password" type="password" placeholder="••••••••" minlength="6" required />
+
+        <div class="links">
+          <div class="muted"><input type="checkbox" id="remember" /> <label for="remember">จดจำฉัน</label></div>
+          <button class="btn btn-ghost" type="button" id="forgot">ลืมรหัสผ่าน?</button>
+        </div>
+
+        <div class="row" style="margin-top:6px">
+          <button class="btn btn-primary" id="loginBtn">เข้าสู่ระบบ</button>
+          <button class="btn" id="demoBtn" type="button">Demo</button>
+        </div>
+
+        <p class="muted" style="margin-top:10px">หรือเข้าสู่ระบบด้วย</p>
+        <div class="row">
+          <button class="btn btn-ghost">Google</button>
+          <button class="btn btn-ghost">GitHub</button>
+          <button class="btn btn-ghost">Facebook</button>
+        </div>
+
+        <p class="muted" style="margin-top:10px">ยังไม่มีบัญชี? <a href="#" id="signup">สมัครเลย</a></p>
+
+      </form>
+
+      <div id="message" style="margin-top:14px;font-size:14px;color:#d1f5e8;display:none"></div>
+    </section>
+  </main>
+
+  <script>
+    // Simple client-only demo logic. NOT secure. For production use a backend (Auth API, OAuth, Firebase, etc.)
+    const loginBtn = document.getElementById('loginBtn');
+    const demoBtn = document.getElementById('demoBtn');
+    const msg = document.getElementById('message');
+
+    function showMessage(text, ok = true){
+      msg.style.display = 'block';
+      msg.style.color = ok ? '#d1f5e8' : '#ffd6d6';
+      msg.textContent = text;
+    }
+
+    loginBtn.addEventListener('click', () => {
+      const email = document.getElementById('email').value.trim();
+      const pw = document.getElementById('password').value;
+      if(!email || !pw){ showMessage('กรุณากรอกอีเมลและรหัสผ่าน', false); return; }
+
+      // Fake validation: demo@example.com / password123
+      if(email.toLowerCase() === 'demo@example.com' && pw === 'password123'){
+        showMessage('ล็อกอินสำเร็จ! ยินดีต้อนรับ 😎');
+        // example: redirect after successful login
+        setTimeout(()=>{ window.location.href = 'welcome.html'; }, 900);
+      } else {
+        showMessage('อีเมลหรือรหัสผ่านไม่ถูกต้อง', false);
+      }
+    });
+
+    demoBtn.addEventListener('click', ()=>{
+      document.getElementById('email').value = 'demo@example.com';
+      document.getElementById('password').value = 'password123';
+      showMessage('กรอกข้อมูลตัวอย่างแล้ว — กด "เข้าสู่ระบบ"');
+    });
+
+    // small niceties
+    document.getElementById('forgot').addEventListener('click', ()=> showMessage('ฟังก์ชันนี้ต้องมีระบบหลังบ้าน (ส่งอีเมลรีเซ็ตรหัสผ่าน)', false));
+    document.getElementById('signup').addEventListener('click', (e)=>{ e.preventDefault(); showMessage('เปลี่ยนเป็นหน้าสมัครสมาชิกได้ง่าย ๆ ในไฟล์ index.html'); });
+  </script>
+</body>
+</html>
